@@ -1,0 +1,13 @@
+services:
+  n8n:
+    image: n8nio/n8n:3.7.6
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      GENERIC_TIMEZONE: Europe/Berlin
+    volumes:
+      - n8n_data:/home/node/.n8n
+    mem_limit: 1500m
+volumes:
+  n8n_data:
